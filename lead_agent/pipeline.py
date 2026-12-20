@@ -255,15 +255,21 @@ async def run_pipeline(domains: list[str], settings: Settings) -> tuple[list[Dom
     searcher = LinkedInSearcher(settings)
     sem = asyncio.Semaphore(settings.domain_concurrency)
 
-    async with BrowserFetcher(settings) as fetcher:
+    try:
+        async with BrowserFetcher(settings) as fetcher:
 
-        async def guarded(d: str) -> DomainResult:
-            async with sem:
-                log.info("=== %s ===", d)
-                return await enrich_domain(d, fetcher, extractor, searcher, settings)
+            async def guarded(d: str) -> DomainResult:
+                async with sem:
+                    log.info("=== %s ===", d)
+                    return await enrich_domain(d, fetcher, extractor, searcher, settings)
 
-        results = await asyncio.gather(*(guarded(d) for d in domains))
-        return list(results), fetcher.mode
+            results = await asyncio.gather(*(guarded(d) for d in domains))
+            return list(results), fetcher.mode
+    finally:
+        try:
+            await extractor.close()
+        except Exception as exc:
+            log.warning("Failed to close LLM client: %s", exc)
 
 
 def write_output(results: list[DomainResult], settings: Settings, path: str | Path, fetch_mode: str) -> dict:

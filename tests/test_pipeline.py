@@ -2,6 +2,7 @@
 import asyncio
 from dataclasses import replace
 
+from lead_agent import pipeline
 from lead_agent.browser import FetchResult, looks_blocked
 from lead_agent.config import Settings
 from lead_agent.extractor import LLMExtractor, Hints
@@ -153,3 +154,36 @@ def test_schema_is_inlined_and_confidence_clamped():
     assert "$defs" not in str(TOOL_SCHEMA) and "$ref" not in str(TOOL_SCHEMA)
     assert CompanyIntel(company_overview="a", target_audience="b", data_confidence_score=85).data_confidence_score == 0.85
     assert CompanyIntel(company_overview="a", target_audience="b", data_confidence_score="x").data_confidence_score == 0.0
+
+
+def test_run_pipeline_closes_llm_client(monkeypatch):
+    class FakeExtractor:
+        closed = False
+
+        def __init__(self, settings):
+            pass
+
+        async def close(self):
+            FakeExtractor.closed = True
+
+    class FakeFetcher:
+        mode = "static-http"
+
+        def __init__(self, settings):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+    monkeypatch.setattr(pipeline, "LLMExtractor", FakeExtractor)
+    monkeypatch.setattr(pipeline, "LinkedInSearcher", lambda settings: NoSearch())
+    monkeypatch.setattr(pipeline, "BrowserFetcher", FakeFetcher)
+
+    results, mode = run(pipeline.run_pipeline([], settings()))
+
+    assert results == []
+    assert mode == "static-http"
+    assert FakeExtractor.closed

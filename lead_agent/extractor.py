@@ -110,6 +110,9 @@ class LLMExtractor:
                 api_key=settings.api_key or "none", base_url=settings.base_url or None
             )
 
+    async def close(self) -> None:
+        await self._client.close()
+
     async def extract(
         self, domain: str, pages: list[CleanedPage], hints: Hints, usage: UsageStats
     ) -> CompanyIntel:
