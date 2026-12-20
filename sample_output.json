@@ -1,0 +1,244 @@
+{
+  "generated_at": "2026-12-20T16:58:23+00:00",
+  "llm": {
+    "provider": "openai",
+    "model": "openai/gpt-oss-120b"
+  },
+  "fetch_mode": "playwright",
+  "pricing_usd_per_mtok": {
+    "input": 0.15,
+    "output": 0.75
+  },
+  "totals": {
+    "llm_calls": 3,
+    "input_tokens": 13083,
+    "output_tokens": 1946,
+    "estimated_cost_usd": 0.003421
+  },
+  "results": [
+    {
+      "domain": "postman.com",
+      "status": "success",
+      "data": {
+        "company_overview": "Postman provides an API platform that enables developers and organizations to design, test, document, monitor, and secure APIs throughout their lifecycle. It helps teams collaborate and accelerate API development, testing, and production deployment.",
+        "target_audience": "Software developers, API engineers, and product teams at technology companies and enterprises that need to design, test, document, monitor, and secure APIs, including AI agents that automate API interactions.",
+        "contact_emails": [
+          "help@postman.com",
+          "info-jp@postman.com",
+          "info@postman.com"
+        ],
+        "leadership": [
+          {
+            "name": "Abhinav Asthana",
+            "role": "CEO & Co-founder",
+            "linkedin_url": "https://www.linkedin.com/in/abhinavasthana"
+          },
+          {
+            "name": "Ankit Sobti",
+            "role": "Co-founder",
+            "linkedin_url": "https://www.linkedin.com/in/ankit-sobti"
+          },
+          {
+            "name": "Abhijit Kane",
+            "role": "Co-founder",
+            "linkedin_url": "https://www.linkedin.com/in/abhijitkane"
+          }
+        ],
+        "data_confidence_score": 0.95
+      },
+      "pages": [
+        {
+          "url": "https://www.postman.com/",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 3951,
+          "error": null
+        },
+        {
+          "url": "https://www.postman.com/company/about-postman/",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 4002,
+          "error": null
+        },
+        {
+          "url": "https://www.postman.com/company/contact-us/",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 1214,
+          "error": null
+        },
+        {
+          "url": "https://www.postman.com/company/contact-sales/",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 2919,
+          "error": null
+        },
+        {
+          "url": "https://www.postman.com/pricing/",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 3979,
+          "error": null
+        }
+      ],
+      "warnings": [
+        "3 LinkedIn URL(s) found via search (not on the website)"
+      ],
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 4416,
+        "output_tokens": 632,
+        "estimated_cost_usd": 0.001136
+      },
+      "elapsed_seconds": 36.28
+    },
+    {
+      "domain": "supabase.com",
+      "status": "success",
+      "data": {
+        "company_overview": "Supabase provides an open-source Postgres-based development platform that delivers a full database, authentication, instant APIs, realtime sync, edge functions, storage and vector embeddings. It enables developers and product teams to build and scale production-grade applications—from hobby projects to enterprise workloads—without managing infrastructure.",
+        "target_audience": "Developers and product teams building web, mobile, or AI applications who need a scalable, managed Postgres backend with built-in authentication, APIs, realtime data sync, and serverless functions.",
+        "contact_emails": [
+          "abuse@supabase.com",
+          "help-events@supabase.com",
+          "legal@supabase.com",
+          "privacy@supabase.com",
+          "security@supabase.com"
+        ],
+        "leadership": [
+          {
+            "name": "Tracy Lane",
+            "role": "General Counsel",
+            "linkedin_url": "https://www.linkedin.com/in/tracy-lane-5baa7023"
+          },
+          {
+            "name": "Paul Copplestone",
+            "role": "CEO",
+            "linkedin_url": "https://www.linkedin.com/in/paulcopplestone"
+          },
+          {
+            "name": "Ant Wilson",
+            "role": "Co-Founder & CTO",
+            "linkedin_url": "https://www.linkedin.com/in/ant-wilson-46179937"
+          }
+        ],
+        "data_confidence_score": 0.92
+      },
+      "pages": [
+        {
+          "url": "https://supabase.com/",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 3977,
+          "error": null
+        },
+        {
+          "url": "https://supabase.com/company",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 2497,
+          "error": null
+        },
+        {
+          "url": "https://supabase.com/contact-us",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 1630,
+          "error": null
+        },
+        {
+          "url": "https://supabase.com/contact/sales",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 676,
+          "error": null
+        },
+        {
+          "url": "https://supabase.com/pricing",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 4000,
+          "error": null
+        },
+        {
+          "url": "https://supabase.com/customers/rally",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 3965,
+          "error": null
+        }
+      ],
+      "warnings": [
+        "1 LinkedIn URL(s) found via search (not on the website)",
+        "2 leader(s) discovered via LinkedIn search (not listed on the website)"
+      ],
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 4610,
+        "output_tokens": 725,
+        "estimated_cost_usd": 0.001235
+      },
+      "elapsed_seconds": 23.45
+    },
+    {
+      "domain": "vapi.ai",
+      "status": "success",
+      "data": {
+        "company_overview": "Vapi provides a platform that enables developers to quickly build, test, and deploy advanced voice AI agents, handling infrastructure, telephony, and compliance. It serves enterprises and product teams that need scalable, secure voice AI solutions for use cases such as customer support, lead qualification, and appointment scheduling.",
+        "target_audience": "Developers and product teams at mid-size to large enterprises who need to create, deploy and manage voice AI agents for use cases like inbound support, lead qualification, and appointment scheduling.",
+        "contact_emails": [],
+        "leadership": [],
+        "data_confidence_score": 0.7
+      },
+      "pages": [
+        {
+          "url": "https://vapi.ai/",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 3377,
+          "error": null
+        },
+        {
+          "url": "https://vapi.ai/pricing",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 3992,
+          "error": null
+        },
+        {
+          "url": "https://vapi.ai/customers",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 2761,
+          "error": null
+        },
+        {
+          "url": "https://vapi.ai/about",
+          "http_status": 404,
+          "ok": false,
+          "clean_chars": 0,
+          "error": "404 not found"
+        },
+        {
+          "url": "https://vapi.ai/customers/rest",
+          "http_status": 200,
+          "ok": true,
+          "clean_chars": 3991,
+          "error": null
+        }
+      ],
+      "warnings": [
+        "1 subpage(s) could not be used"
+      ],
+      "usage": {
+        "llm_calls": 1,
+        "input_tokens": 4057,
+        "output_tokens": 589,
+        "estimated_cost_usd": 0.00105
+      },
+      "elapsed_seconds": 28.34
+    }
+  ]
+}

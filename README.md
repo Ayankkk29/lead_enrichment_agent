@@ -23,7 +23,8 @@ cp .env.example .env                                   # then edit .env and add 
 python main.py                                         # runs postman.com, supabase.com, vapi.ai
 ```
 
-Output is written to `output.json`. Other ways to run:
+Output is written to `output.json`. A verified run for the three assignment targets is
+available in [`sample_output.json`](sample_output.json). Other ways to run:
 
 ```bash
 python main.py stripe.com linear.app                   # any domains
