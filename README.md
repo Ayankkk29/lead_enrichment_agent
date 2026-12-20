@@ -24,7 +24,7 @@ python main.py                                         # runs postman.com, supab
 ```
 
 Output is written to `output.json`. A verified run for the three assignment targets is
-available in [`sample_output.json`](sample_output.json). Other ways to run:
+available in [`output.json`](output.json). Other ways to run:
 
 ```bash
 python main.py stripe.com linear.app                   # any domains

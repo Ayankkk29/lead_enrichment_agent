@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:58:23+00:00",
+  "generated_at": "2026-12-20T18:44:28+00:00",
   "llm": {
     "provider": "openai",
     "model": "openai/gpt-oss-120b"
@@ -11,36 +11,36 @@
   },
   "totals": {
     "llm_calls": 3,
-    "input_tokens": 13083,
-    "output_tokens": 1946,
-    "estimated_cost_usd": 0.003421
+    "input_tokens": 13077,
+    "output_tokens": 1706,
+    "estimated_cost_usd": 0.003241
   },
   "results": [
     {
       "domain": "postman.com",
       "status": "success",
       "data": {
-        "company_overview": "Postman provides an API platform that enables developers and organizations to design, test, document, monitor, and secure APIs throughout their lifecycle. It helps teams collaborate and accelerate API development, testing, and production deployment.",
-        "target_audience": "Software developers, API engineers, and product teams at technology companies and enterprises that need to design, test, document, monitor, and secure APIs, including AI agents that automate API interactions.",
+        "company_overview": "Postman is an API platform for building and using APIs. Postman simplifies each step of the API lifecycle and streamlines collaboration so you can create better APIs—faster.",
+        "target_audience": "Software engineers, API developers, DevOps and QA teams, and enterprise organizations that need to design, test, secure, monitor, and manage APIs at scale.",
         "contact_emails": [
           "help@postman.com",
-          "info-jp@postman.com",
-          "info@postman.com"
+          "info@postman.com",
+          "info-jp@postman.com"
         ],
         "leadership": [
           {
             "name": "Abhinav Asthana",
-            "role": "CEO & Co-founder",
+            "role": "CEO & Co-Founder",
             "linkedin_url": "https://www.linkedin.com/in/abhinavasthana"
           },
           {
             "name": "Ankit Sobti",
-            "role": "Co-founder",
+            "role": "Co-Founder",
             "linkedin_url": "https://www.linkedin.com/in/ankit-sobti"
           },
           {
             "name": "Abhijit Kane",
-            "role": "Co-founder",
+            "role": "Co-Founder",
             "linkedin_url": "https://www.linkedin.com/in/abhijitkane"
           }
         ],
@@ -51,7 +51,7 @@
           "url": "https://www.postman.com/",
           "http_status": 200,
           "ok": true,
-          "clean_chars": 3951,
+          "clean_chars": 3968,
           "error": null
         },
         {
@@ -88,18 +88,18 @@
       ],
       "usage": {
         "llm_calls": 1,
-        "input_tokens": 4416,
-        "output_tokens": 632,
-        "estimated_cost_usd": 0.001136
+        "input_tokens": 4410,
+        "output_tokens": 566,
+        "estimated_cost_usd": 0.001086
       },
-      "elapsed_seconds": 36.28
+      "elapsed_seconds": 35.17
     },
     {
       "domain": "supabase.com",
       "status": "success",
       "data": {
         "company_overview": "Supabase provides an open-source Postgres-based development platform that delivers a full database, authentication, instant APIs, realtime sync, edge functions, storage and vector embeddings. It enables developers and product teams to build and scale production-grade applications—from hobby projects to enterprise workloads—without managing infrastructure.",
-        "target_audience": "Developers and product teams building web, mobile, or AI applications who need a scalable, managed Postgres backend with built-in authentication, APIs, realtime data sync, and serverless functions.",
+        "target_audience": "Developers and product teams building web, mobile, or AI applications who need a scalable, managed Postgres backend with built-in authentication, APIs, realtime, functions and storage.",
         "contact_emails": [
           "abuse@supabase.com",
           "help-events@supabase.com",
@@ -108,11 +108,6 @@
           "security@supabase.com"
         ],
         "leadership": [
-          {
-            "name": "Tracy Lane",
-            "role": "General Counsel",
-            "linkedin_url": "https://www.linkedin.com/in/tracy-lane-5baa7023"
-          },
           {
             "name": "Paul Copplestone",
             "role": "CEO",
@@ -124,7 +119,7 @@
             "linkedin_url": "https://www.linkedin.com/in/ant-wilson-46179937"
           }
         ],
-        "data_confidence_score": 0.92
+        "data_confidence_score": 0.75
       },
       "pages": [
         {
@@ -171,23 +166,22 @@
         }
       ],
       "warnings": [
-        "1 LinkedIn URL(s) found via search (not on the website)",
         "2 leader(s) discovered via LinkedIn search (not listed on the website)"
       ],
       "usage": {
         "llm_calls": 1,
         "input_tokens": 4610,
-        "output_tokens": 725,
-        "estimated_cost_usd": 0.001235
+        "output_tokens": 596,
+        "estimated_cost_usd": 0.001138
       },
-      "elapsed_seconds": 23.45
+      "elapsed_seconds": 23.28
     },
     {
       "domain": "vapi.ai",
       "status": "success",
       "data": {
-        "company_overview": "Vapi provides a platform that enables developers to quickly build, test, and deploy advanced voice AI agents, handling infrastructure, telephony, and compliance. It serves enterprises and product teams that need scalable, secure voice AI solutions for use cases such as customer support, lead qualification, and appointment scheduling.",
-        "target_audience": "Developers and product teams at mid-size to large enterprises who need to create, deploy and manage voice AI agents for use cases like inbound support, lead qualification, and appointment scheduling.",
+        "company_overview": "Vapi provides a platform that enables developers to build, test, and deploy advanced voice AI agents quickly and at scale. The service offers enterprise-grade infrastructure, monitoring, and compliance features for voice-first conversational applications.",
+        "target_audience": "Product and engineering teams at mid-size to large enterprises that need voice-first conversational agents for use cases such as lead qualification, customer support, appointment scheduling, and other inbound/outbound call workflows.",
         "contact_emails": [],
         "leadership": [],
         "data_confidence_score": 0.7
@@ -235,10 +229,10 @@
       "usage": {
         "llm_calls": 1,
         "input_tokens": 4057,
-        "output_tokens": 589,
-        "estimated_cost_usd": 0.00105
+        "output_tokens": 544,
+        "estimated_cost_usd": 0.001017
       },
-      "elapsed_seconds": 28.34
+      "elapsed_seconds": 21.95
     }
   ]
 }
