@@ -114,6 +114,28 @@ def test_llm_failure_degrades_to_partial_with_deterministic_data():
     assert r.data.data_confidence_score <= 0.1
 
 
+def test_second_pass_navigation_follows_link_from_successful_subpage():
+    home = """<html><body>
+<a href="/about">About</a><a href="/contact">Contact</a><a href="/pricing">Pricing</a>
+<h1>Acme APIs</h1><p>%s</p></body></html>""" % ("Useful. " * 30)
+    about = '<html><body><a href="/leadership">Leadership</a><h1>About Acme</h1><p>%s</p></body></html>' % ("About. " * 30)
+    leadership = '<html><body><h1>Leadership</h1><p>Jane Doe, CEO. %s</p></body></html>' % ("Leader. " * 30)
+    contact = '<html><body><h1>Contact</h1><p>%s</p></body></html>' % ("Hello. " * 30)
+
+    f = FakeFetcher({
+        "https://acme.com": ok("https://acme.com", home),
+        "https://acme.com/about": ok("https://acme.com/about", about),
+        "https://acme.com/contact": ok("https://acme.com/contact", contact),
+        "https://acme.com/pricing": FetchResult(
+            "https://acme.com/pricing", "https://acme.com/pricing", 404, "<html>nope</html>"
+        ),
+        "https://acme.com/leadership": ok("https://acme.com/leadership", leadership),
+    })
+    r = run(enrich_domain("acme.com", f, FakeExtractor(INTEL), NoSearch(), settings()))
+    assert r.status == "success"
+    assert any(p.url == "https://acme.com/leadership" and p.ok for p in r.pages)
+
+
 def test_invalid_domain_input():
     r = run(enrich_domain("   ", FakeFetcher({}), FakeExtractor(INTEL), NoSearch(), settings()))
     assert r.status == "failed"

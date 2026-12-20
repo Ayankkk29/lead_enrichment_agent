@@ -75,6 +75,16 @@ def test_discovery_falls_back_to_common_paths():
     assert out == ["https://acme.com/about", "https://acme.com/company", "https://acme.com/team"]
 
 
+def test_discovery_keeps_distinct_pagination_urls():
+    links = [
+        ("https://acme.com/customers?page=2", "Next"),
+        ("https://acme.com/customers?page=3", "Next"),
+    ]
+    out = discover_subpages(links, "https://acme.com", max_pages=5, min_pages=0)
+    assert "https://acme.com/customers?page=2" in out
+    assert "https://acme.com/customers?page=3" in out
+
+
 def test_extract_links_resolves_relative():
     links = extract_links('<a href="/about">About</a><a href="mailto:a@b.co">m</a><a href="#top">t</a>', "https://acme.com/x")
     assert links == [("https://acme.com/about", "About")]

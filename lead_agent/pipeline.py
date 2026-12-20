@@ -120,28 +120,53 @@ async def _enrich(domain, base_url, fetcher, extractor, searcher, settings, resu
     links = extract_links(home.html, home.final_url)
     targets = discover_subpages(links, home.final_url, settings.max_subpages, settings.min_pages_target)
     log.info("[%s] subpages: %s", domain, [t.split("//", 1)[-1] for t in targets])
-    fetched = await asyncio.gather(*(fetcher.fetch(u) for u in targets), return_exceptions=True)
-
     cleaned: list[CleanedPage] = [home_clean]
     failed_pages = 0
     seen_urls = {home.final_url.rstrip("/")}
-    for url, r in zip(targets, fetched):
-        if isinstance(r, BaseException):
-            r = FetchResult(url, url, None, "", error=f"{type(r).__name__}: {r}"[:200])
-        if r.ok and (r.final_url or r.url).rstrip("/") in seen_urls:
-            continue  # redirected back to a page we already have
-        if not r.ok:
-            failed_pages += 1
-            result.pages.append(_page_info(r))
-            continue
-        seen_urls.add((r.final_url or r.url).rstrip("/"))
-        page = clean_html(r.html, r.final_url, settings.max_chars_per_page)
-        if page.clean_chars < settings.min_useful_chars:
-            failed_pages += 1
-            result.pages.append(_page_info(r, page.clean_chars, note="no usable content (empty or JS-only)"))
-            continue
-        cleaned.append(page)
-        result.pages.append(_page_info(r, page.clean_chars))
+    attempted_urls = {u.rstrip("/") for u in targets}
+
+    async def fetch_targets(urls: list[str]) -> tuple[int, list[FetchResult]]:
+        nonlocal failed_pages
+        fetched = await asyncio.gather(*(fetcher.fetch(u) for u in urls), return_exceptions=True)
+        successful: list[FetchResult] = []
+        for url, r in zip(urls, fetched):
+            if isinstance(r, BaseException):
+                r = FetchResult(url, url, None, "", error=f"{type(r).__name__}: {r}"[:200])
+            if r.ok and (r.final_url or r.url).rstrip("/") in seen_urls:
+                continue
+            if not r.ok:
+                failed_pages += 1
+                result.pages.append(_page_info(r))
+                continue
+            seen_urls.add((r.final_url or r.url).rstrip("/"))
+            page = clean_html(r.html, r.final_url, settings.max_chars_per_page)
+            if page.clean_chars < settings.min_useful_chars:
+                failed_pages += 1
+                result.pages.append(_page_info(r, page.clean_chars, note="no usable content (empty or JS-only)"))
+                continue
+            cleaned.append(page)
+            successful.append(r)
+            result.pages.append(_page_info(r, page.clean_chars))
+        return failed_pages, successful
+
+    _, successful = await fetch_targets(targets)
+
+    # A bounded second pass follows relevant links found on successful subpages.
+    # It fills unused crawl slots, so 404s or thin pages do not waste the budget.
+    subpages_read = len(cleaned) - 1
+    remaining = settings.max_subpages - subpages_read
+    if remaining > 0 and successful:
+        links = [
+            link
+            for r in successful
+            for link in extract_links(r.html, r.final_url)
+        ]
+        extra = discover_subpages(links, home.final_url, remaining, 0)
+        extra = [u for u in extra if u.rstrip("/") not in attempted_urls]
+        if extra:
+            attempted_urls.update(u.rstrip("/") for u in extra)
+            log.info("[%s] second-pass navigation: %s", domain, [u.split("//", 1)[-1] for u in extra])
+            await fetch_targets(extra)
 
     pages_ok = len(cleaned)
     if failed_pages:

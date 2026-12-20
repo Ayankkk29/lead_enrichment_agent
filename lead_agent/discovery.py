@@ -30,6 +30,7 @@ COMMON_PATHS = ["/about", "/company", "/team", "/contact", "/pricing", "/about-u
 _ASSET_RE = re.compile(
     r"\.(png|jpe?g|gif|svg|webp|ico|css|js|json|xml|pdf|zip|mp4|mp3|woff2?|ttf)(\?.*)?$", re.I
 )
+_PAGINATION_QUERY_RE = re.compile(r"(?:^|&)(?:page|p|offset|cursor)=[^&]+", re.I)
 
 
 def normalize_domain(raw: str) -> tuple[str, str]:
@@ -55,10 +56,11 @@ def _bare_host(host: str) -> str:
 def _canonical(url: str) -> str:
     p = urlparse(url)
     path = p.path.rstrip("/") or "/"
-    return urlunparse((p.scheme, p.netloc.lower(), path, "", "", ""))
+    query = p.query if _PAGINATION_QUERY_RE.search(p.query) else ""
+    return urlunparse((p.scheme, p.netloc.lower(), path, "", query, ""))
 
 
-def _score(path: str, anchor_text: str) -> int:
+def _score(path: str, anchor_text: str, query: str = "") -> int:
     tokens = [t for t in re.split(r"[/\-_]+", path.lower()) if t]
     score = sum(POSITIVE_TOKENS.get(t, 0) for t in tokens)
     if any(t in NEGATIVE_TOKENS for t in tokens):
@@ -71,6 +73,8 @@ def _score(path: str, anchor_text: str) -> int:
             if re.search(rf"\b{kw}\b", anchor):
                 score += w // 2
                 break
+    if _PAGINATION_QUERY_RE.search(query):
+        score += 1
     return score
 
 
@@ -95,7 +99,7 @@ def discover_subpages(
         canon = _canonical(url)
         if canon == home_canon or p.path in ("", "/"):
             continue
-        s = _score(p.path, text)
+        s = _score(p.path, text, p.query)
         if s > 0 and s > best.get(canon, 0):
             best[canon] = s
 

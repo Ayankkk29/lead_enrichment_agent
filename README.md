@@ -49,6 +49,7 @@ Everything else (timeouts, page limits, concurrency) has a sensible default; see
 
 ```
 domain -> homepage (Playwright) -> discover subpages -> fetch in parallel
+       -> follow relevant links from successful pages (bounded second pass)
        -> clean to markdown (+ harvest emails/LinkedIn from full DOM)
        -> token budget -> LLM (forced tool call, Pydantic schema)
        -> grounding check -> optional LinkedIn search -> confidence adjust -> JSON
@@ -57,7 +58,7 @@ domain -> homepage (Playwright) -> discover subpages -> fetch in parallel
 | Module | Responsibility |
 |---|---|
 | `lead_agent/browser.py` | Headless Chromium (images/fonts blocked, waits for network idle, scrolls for lazy content), retries with backoff, bot-wall detection, static-HTTP fallback |
-| `lead_agent/discovery.py` | Scores same-site links by path tokens (`about`, `team`, `contact`, `pricing`...), penalises blog/docs/legal, falls back to common paths |
+| `lead_agent/discovery.py` | Scores same-site links by path tokens (`about`, `team`, `contact`, `pricing`...), preserves pagination URLs, penalises blog/docs/legal, and falls back to common paths |
 | `lead_agent/cleaner.py` | HTML -> compact markdown; strips scripts/CSS/SVG/nav/footer/cookie banners; dedupes; truncates per page |
 | `lead_agent/extractor.py` | Provider-agnostic LLM call with schema-forced tool use, Pydantic validation, retries, grounding |
 | `lead_agent/search.py` | Bonus: Tavily lookup for missing LinkedIn profiles |
@@ -67,6 +68,8 @@ domain -> homepage (Playwright) -> discover subpages -> fetch in parallel
 ### Design decisions
 
 - **Token optimisation.** Raw HTML never reaches the model. Emails and LinkedIn links are harvested from the *full* DOM first (footers hold them), then boilerplate is stripped. LinkedIn links are inlined as `[LinkedIn: url]` next to the person's name so the name-to-profile association survives conversion. Hard caps: 8k chars/page, 30k chars/domain.
+- **Bounded dynamic navigation.** After the initial subpage batch, the pipeline follows relevant links found on successful pages only while crawl slots remain. It does not recurse indefinitely.
+- **Pagination-aware discovery.** Links with `page`, `p`, `offset`, or `cursor` query parameters remain distinct and can be crawled.
 - **Reliable structured output.** The Pydantic model's JSON Schema is used as a forced tool call, then re-validated with Pydantic. A validator clamps the score to 0-1.
 - **No hallucinated contacts.** After extraction, every email, person and LinkedIn URL is checked against the crawled text. Anything not literally present is dropped.
 - **Honest confidence.** The LLM's self-estimate is capped when only the homepage was readable, reduced for failed pages, and capped when no contacts/leaders were found.
@@ -89,7 +92,7 @@ Result `status`: `success` (LLM ok and >=2 pages read), `partial`, or `failed`.
 
 ## Limitations / next steps
 
-- Only same-host links are crawled (no subdomains), one hop deep from the homepage.
+- Only same-host links are crawled (no subdomains); dynamic navigation is bounded to one follow-up pass.
 - Sites that fully block automated browsers (strict Cloudflare/Datadome) are reported as blocked, not bypassed, by design.
 - Leadership is only as good as the site's public pages; the Tavily bonus fills LinkedIn URLs but not missing people.
 - Natural next steps: JSON-LD parsing, LangGraph/Browser-Use loop for dynamic navigation, response caching.
